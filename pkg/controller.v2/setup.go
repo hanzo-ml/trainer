@@ -26,7 +26,8 @@ func SetupControllers(mgr ctrl.Manager, runtimes map[string]runtime.Runtime) (st
 	if err := NewTrainJobReconciler(
 		mgr.GetClient(),
 		mgr.GetEventRecorderFor("training-operator-trainjob-controller"),
-	).SetupWithManager(mgr, runtimes); err != nil {
+		runtimes,
+	).SetupWithManager(mgr); err != nil {
 		return "TrainJob", err
 	}
 	return "", nil
